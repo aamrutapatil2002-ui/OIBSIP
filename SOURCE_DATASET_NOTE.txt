@@ -1,0 +1,16 @@
+TASK 3 SOURCE-DATASET NOTE
+
+The uploaded Task 3 ZIP did not contain the original raw dataset file
+(Amruta_Task3_Dataset.data). The supplied notebook references this filename
+in a local Windows Downloads path, but that raw file was not included in the
+uploaded archive.
+
+Included cleaned dataset validation:
+- Rows: 32,537
+- Columns: 15
+- Missing values in supplied cleaned CSV: 0
+- Duplicate rows in supplied cleaned CSV: 0
+
+The raw source dataset has deliberately not been recreated or substituted.
+For full reproducibility, add the exact original Amruta_Task3_Dataset.data file
+that was used for the supplied notebook.
