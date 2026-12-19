@@ -1,88 +1,64 @@
-# Wine Quality Prediction – Machine Learning Project
+# Credit Card Fraud Detection
 
-## 1. Project Overview
-This project predicts wine quality using physicochemical properties of red wine. Machine learning classification models are trained and compared to identify the most suitable model.
+A machine learning project that detects potentially fraudulent credit card transactions using Logistic Regression, Random Forest, and Decision Tree.
 
-## 2. Objective
-- Analyze the Wine Quality dataset.
-- Clean and prepare the data.
-- Explore relationships between chemical properties and wine quality.
-- Classify wine into Low, Medium, and High quality categories.
-- Train and compare three machine learning models.
+## Project Overview
+The project covers exploratory data analysis, class-imbalance handling with SMOTE, stratified train/test splitting, model training, evaluation, confusion matrices, ROC curve comparison, and feature importance.
 
-## 3. Dataset
-**Dataset:** UCI Wine Quality – Red Wine Dataset
+## Repository Contents
+- `Credit_Card_Fraud_Detection.ipynb` – completed Jupyter Notebook
+- `report/Credit_Card_Fraud_Detection_Report.pdf` – project report
+- `charts/` – exported analysis charts and model evaluation visuals
+- `model_results.csv` – Precision, Recall, F1 Score, and ROC-AUC comparison
+- `requirements.txt` – Python dependencies
+- `.gitignore` – excludes the large raw dataset from Git
 
-- Original dataset: `winequality-red.csv`
-- Cleaned dataset: `winequality-red-cleaned.csv`
-- Original records: 1,599
-- Records after duplicate removal: 1,359
-- Input features: 11 physicochemical properties
+## Dataset Setup
+The original `creditcard.csv` dataset is not stored in this repository because it is approximately 143.8 MB and exceeds GitHub's standard 100 MB per-file limit.
 
-## 4. Tools and Technologies
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+Download the Credit Card Fraud Detection dataset from Kaggle:
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 
-## 5. Data Cleaning and Exploratory Data Analysis
-- Checked dataset structure and data types.
-- Identified missing values and duplicate records.
-- Removed 240 duplicate records.
-- Created feature distribution charts.
-- Generated a correlation heatmap.
-- Examined wine quality class distribution.
+After downloading, place `creditcard.csv` in the same folder as this notebook:
 
-## 6. Quality Categories
-The original quality scores were converted into three categories:
+```text
+Credit-Card-Fraud-Detection/
+├── Credit_Card_Fraud_Detection.ipynb
+├── creditcard.csv
+├── README.md
+├── requirements.txt
+├── model_results.csv
+├── charts/
+└── report/
+```
 
-- Low: Scores 3–4
-- Medium: Scores 5–6
-- High: Scores 7–8
+The dataset file is intentionally ignored by Git through `.gitignore`.
 
-## 7. Machine Learning Models
-The following models were trained and evaluated:
+## Installation
+Install the required packages:
 
-1. Random Forest Classifier
-2. SGD Classifier
-3. Support Vector Classifier (SVC)
+```bash
+pip install -r requirements.txt
+```
 
-The dataset was divided into training and testing sets using stratified sampling.
+## Run the Notebook
+1. Download the dataset and place `creditcard.csv` beside the notebook.
+2. Open this repository folder in Jupyter Notebook or JupyterLab.
+3. Open `Credit_Card_Fraud_Detection.ipynb`.
+4. Run the notebook cells from top to bottom.
 
-## 8. Model Performance
+## Model Results
 
-| Model | Accuracy | Macro F1 Score |
-|---|---:|---:|
-| Random Forest | 81.6% | 0.505 |
-| SGD Classifier | 80.5% | 0.483 |
-| SVC | 84.6% | 0.432 |
+| Model | Precision | Recall | F1 Score | ROC-AUC |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.1341 | 0.8980 | 0.2334 | 0.9765 |
+| Random Forest | 0.8351 | 0.8265 | 0.8308 | 0.9644 |
+| Decision Tree | 0.1343 | 0.8673 | 0.2326 | 0.9231 |
 
-Random Forest achieved the highest macro F1 score, while SVC achieved the highest accuracy.
+Random Forest achieved the highest Precision and F1 Score. Logistic Regression achieved the highest Recall and ROC-AUC.
 
-## 9. Final Conclusion
-Random Forest was the most suitable model among the three tested when balanced performance across quality categories was considered, based on its highest macro F1 score and macro recall.
+## Scalability Note
+The report discusses a proposed architecture for handling one million transactions per hour using streaming, distributed processing, scalable deployment, and monitoring. This throughput was not benchmarked in this project.
 
-SVC achieved the highest overall accuracy. The results also highlight the challenge of class imbalance in wine quality classification.
-
-## 10. Project Files
-- Jupyter Notebook (`.ipynb`)
-- Python script (`.py`)
-- Original dataset (`.csv`)
-- Cleaned dataset (`.csv`)
-- EDA charts (`.png`)
-- Random Forest feature importance chart (`.png`)
-- Model performance comparison (`.csv`)
-
-## 11. Learning Outcomes
-- Data cleaning and preprocessing
-- Exploratory data analysis
-- Feature engineering
-- Classification model training
-- Model evaluation and comparison
-- Data visualization
-
-**Project Type:** Data Analytics and Machine Learning  
-**Level:** Internship Task
+## Disclaimer
+This is an educational machine learning project. Predictions should not be used as the sole basis for real financial decisions.
